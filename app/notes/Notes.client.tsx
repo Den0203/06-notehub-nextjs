@@ -17,7 +17,7 @@ export default function Notes() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [debouncedSearch] = useDebounce(search, 300);
 
-  const { data, isLoading, isError } = useQuery({
+  const { data } = useQuery({
     queryKey: ["notes", debouncedSearch, currentPage],
     queryFn: () =>
       fetchNotes({
